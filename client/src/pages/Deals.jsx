@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import { ron, shortDate, useApi } from '../api.js';
+import ProductCard from '../components/ProductCard.jsx';
+
+const TABS = [
+  { key: 'promos', label: 'Promotions' },
+  { key: 'drops', label: 'Price drops' },
+  { key: 'rises', label: 'Price increases' },
+];
+
+export default function Deals() {
+  const [tab, setTab] = useState('promos');
+  const { data, error, loading } = useApi('/deals', { limit: 60 });
+  const items = data?.[tab] ?? [];
+
+  return (
+    <div className="page">
+      <h1>Deals & price changes</h1>
+      {data && (
+        <p className="lead">
+          {data.previous
+            ? `Changes between ${shortDate(data.previous)} and ${shortDate(data.latest)}.`
+            : `Prices from ${shortDate(data.latest)}.`}
+        </p>
+      )}
+      <div className="tabs" role="tablist">
+        {TABS.map((t) => (
+          <button key={t.key} role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'active' : ''}
+            onClick={() => setTab(t.key)}>
+            {t.label}
+            {data && <small>{data[t.key].length}</small>}
+          </button>
+        ))}
+      </div>
+      {error && <div className="error">{error.message}</div>}
+      {loading && <p className="empty">Loading…</p>}
+      {data && items.length === 0 && <p className="empty">Nothing here yet.</p>}
+      <div className="grid">
+        {items.map((p) => (
+          <ProductCard
+            key={p.id}
+            p={p}
+            extra={
+              p.change != null && (
+                <div className={`change ${p.change < 0 ? 'change-down' : 'change-up'}`}>
+                  {p.change < 0 ? '▼' : '▲'} {ron(Math.abs(p.change))} ({p.changePct > 0 ? '+' : ''}{p.changePct}%) · was {ron(p.oldPrice)}
+                </div>
+              )
+            }
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

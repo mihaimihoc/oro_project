@@ -1,0 +1,81 @@
+KPRICE - PRODUCTS WITH DEMO PRICE HISTORY (Sept - Dec 2026)
+================================================================
+
+Type the search word in Kprice (Home or Search), open the product,
+and look at the price history chart. Weekly prices from 02.09.2026 to 02.12.2026;
+the price on 03.12.2026 is the real one from Kaufland.
+
+Remove all demo history:  python scraper/mock_history.py --remove
+
+DROPPED THIS WEEK: higher until 2 Dec, cheaper now (Deals > Price drops)
+----------------------------------------------------------------
+   1. search: rosii                -> ROSII
+   2. search: piept de pui         -> Klc Piept De Pui Af. Fel. 100 Gr
+   3. search: ulei floarea         -> Bunica Ulei Floarea Soarelui 1L
+
+WENT UP THIS WEEK: cheaper until 2 Dec, more expensive now (Deals > Price increases)
+----------------------------------------------------------------
+   1. search: cartofi              -> Cartofi Albi 5Kg
+   2. search: lapte                -> Vdr Lapte 3,5% 1L
+   3. search: coca cola            -> Coca Cola Baut Racor Carbo 1,5L Pet Sgr
+
+Price DROPPED: regular price was higher in Sept/Oct, came down later
+----------------------------------------------------------------
+   1. search: portocale            -> Portocale 1Kg
+   2. search: lapte uht            -> Klc Lapte Uht 1,5% 1L
+   3. search: oua 30               -> Oua Proaspete M Cofraj  30Buc Rosii
+   4. search: cascaval             -> Vdr Cascaval Clasic 45% Gr. 300G
+   5. search: faina                -> Klc Faina 000 1 Kg
+   6. search: ciocolata milka      -> Ciocolata Milka Crema cu gust de capsune 100g
+   7. search: pasta de dinti       -> Elmex Pasta De Dinti Caries Protect 75Ml
+
+Price WENT UP: regular price was lower in Sept/Oct, increased later
+----------------------------------------------------------------
+   1. search: banane               -> K-Bio Banane
+   2. search: ceapa                -> Ceapa Galbena 2Kg
+   3. search: oua                  -> Oua Free Range M Cas. Cod 1 10 Buc
+   4. search: unt                  -> Klc Unt 65% 200G
+   5. search: smantana             -> Vdr Smantana 12% 200G
+   6. search: pulpe pui            -> La Provincia Pulpe De Pui Inf. Ref. Atm
+   7. search: parizer              -> Gustoso Parizer Cu Carne De Pasare 500G
+   8. search: paine                -> Paine Alba Rustica 300G
+   9. search: faina titan          -> Titan Faina 000 1Kg
+  10. search: orez                 -> Panzani Orez Rapid Bob Lung 2X125G
+  11. search: jacobs               -> Jacobs Krönung Cafea Instant 1,8G
+  12. search: hartie igienica      -> Regina Cam Hartie Igienica 3 Str 4 Role
+
+PAST PROMOS: same regular price, with 2-3 promo weeks in the past
+----------------------------------------------------------------
+   1. search: banane               -> Banane
+   2. search: rosii cherry         -> Rosii Cherry 500G
+   3. search: lamai                -> Lamai 500G
+   4. search: lapte zuzu           -> Zuzu Lapte 1,5% 1L
+   5. search: lapte napolact       -> Napolact Lapte 3,5% 1L Cutie
+   6. search: unt albalact         -> Albalact Unt De Masa B 65% 200G
+   7. search: cascaval napolact    -> Napolact Cascaval 45%240G
+   8. search: telemea              -> Klc Telemea De Vaca 45% 200G
+   9. search: piept pui            -> Klc Nuggets Piept Pui 500G
+  10. search: ceafa porc           -> K-Purland Ceafa Fara Os Usturoi Cca 750G
+  11. search: paine cereale        -> Paine Cereale 400G
+  12. search: ulei spornic         -> Spornic Ulei Floarea Soarelui 1L
+  13. search: nescafe              -> Nescafe 3 In 1 Mild Plic 15 G
+  14. search: pepsi                -> Pepsi Cola, Pet, 500ml
+  15. search: bere ursus           -> Ursus Premium 5% Ep.11,6 0,5L Dz Sgr
+  16. search: biscuiti             -> Biscuiti cu cereale si ciocolata Belvita Breakfast, 50 g
+  17. search: detergent            -> Nevos Detergent Vase Lamaie 1L
+
+UP AND DOWN: small price changes + one past promo
+----------------------------------------------------------------
+   1. search: mere                 -> Panere Mere Gala
+   2. search: castraveti           -> Castraveti Cornichon Kg
+   3. search: iaurt                -> Prodlacta Iaurt 2,8%Gr.140G
+   4. search: carne tocata         -> Comtim Carne Tocata Din Cotlet 500 G
+   5. search: salam                -> Caroli Salam Sandvis Feliat F.A. 100 G
+   6. search: paste                -> Klc Paste Forma De Animale 500G
+   7. search: dorna                -> Dorna Apa Min Nat Plata 2L Pet Sgr
+   8. search: sampon               -> Bevola Sampon Fructe Si Vitamine 500 Ml
+
+Good demos:
+  - Deals page -> 'Price drops' and 'Price increases' tabs
+  - Compare 'lapte' -> open a milk product -> price chart
+  - In store -> 'banane' -> type a price -> verdict

@@ -1,0 +1,35 @@
+# dependencies (npm run setup installs them again)
+node_modules/
+
+# build output (npm run build)
+client/dist/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# sqlite working files, only exist while the db is open
+data/kprice.db-wal
+data/kprice.db-shm
+data/kprice.db-journal
+
+# scraper logs
+data/logs/
+*.log
+
+# editor / tool settings
+.vscode/
+.idea/
+.claude/
+
+# os junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# secrets, if any get added later
+.env
+.env.*

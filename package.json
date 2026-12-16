@@ -1,0 +1,19 @@
+{
+  "name": "kprice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kprice - Kaufland Timisoara price tracker (Python scraper + Express API + React frontend)",
+  "scripts": {
+    "setup": "pip install -r scraper/requirements.txt -r optimizer/requirements.txt && npm install --prefix server && npm install --prefix client",
+    "scrape": "python scraper/scrape.py",
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server",
+    "test": "python scraper/test_units.py"
+  },
+  "devDependencies": {
+    "concurrently": "9.1.0"
+  }
+}
