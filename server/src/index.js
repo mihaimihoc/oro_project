@@ -35,7 +35,7 @@ app.get('/api/compare', (req, res) => {
   res.json(compare(query));
 });
 
-app.get('/api/deals', (req, res) => res.json(deals(int(req.query.limit, 40, 200))));
+app.get('/api/deals', (req, res) => res.json(deals(int(req.query.limit, 40, 5000))));
 
 app.get('/api/products/:id', (req, res) => {
   const p = product(req.params.id);

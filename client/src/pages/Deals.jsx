@@ -7,11 +7,14 @@ const TABS = [
   { key: 'drops', label: 'Price drops' },
   { key: 'rises', label: 'Price increases' },
 ];
+const PAGE = 60;
 
 export default function Deals() {
   const [tab, setTab] = useState('promos');
-  const { data, error, loading } = useApi('/deals', { limit: 60 });
-  const items = data?.[tab] ?? [];
+  const [shown, setShown] = useState(PAGE);
+  const { data, error, loading } = useApi('/deals', { limit: 5000 });
+  const all = data?.[tab] ?? [];
+  const items = all.slice(0, shown);
 
   return (
     <div className="page">
@@ -26,7 +29,7 @@ export default function Deals() {
       <div className="tabs" role="tablist">
         {TABS.map((t) => (
           <button key={t.key} role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'active' : ''}
-            onClick={() => setTab(t.key)}>
+            onClick={() => { setTab(t.key); setShown(PAGE); }}>
             {t.label}
             {data && <small>{data[t.key].length}</small>}
           </button>
@@ -50,6 +53,13 @@ export default function Deals() {
           />
         ))}
       </div>
+      {all.length > shown && (
+        <div className="more-row">
+          <button className="btn" onClick={() => setShown((n) => n + PAGE)}>
+            Show more ({all.length - shown} left)
+          </button>
+        </div>
+      )}
     </div>
   );
 }

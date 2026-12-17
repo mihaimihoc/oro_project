@@ -64,7 +64,6 @@ button, input, select { font: inherit; color: inherit; }
 .content { flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 16px 16px calc(var(--tabbar-h) + 24px); }
 .page > section { margin-top: 28px; }
 .lead { color: var(--text-2); margin: 0 0 16px; }
-.footer { text-align: center; color: var(--text-2); font-size: .8rem; padding: 0 16px calc(var(--tabbar-h) + 20px); }
 
 .topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--border); }
 .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 24px; }
@@ -89,7 +88,6 @@ button, input, select { font: inherit; color: inherit; }
   .topnav { display: flex; }
   .tabbar { display: none; }
   .content { padding-bottom: 40px; }
-  .footer { padding-bottom: 24px; }
   h1 { font-size: 2rem; }
 }
 
@@ -372,3 +370,4 @@ button, input, select { font: inherit; color: inherit; }
 .insight dd { margin: 2px 0 0; font-size: .9rem; color: var(--text-1); }
 .lp-term { font-weight: 500; font-size: .7rem; color: var(--text-2); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
 .brand-note { font-size: .82rem; color: var(--text-2); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin: 8px 0 0; }
+.more-row { display: flex; justify-content: center; margin-top: 20px; }
